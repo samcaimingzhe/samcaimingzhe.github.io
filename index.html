@@ -155,7 +155,7 @@
       <nav class="pills links">
         <a href="https://github.com/samcaimingzhe">GitHub</a>
         <a href="https://huggingface.co/samcaimingzhe">Hugging Face</a>
-        <a href="cv.pdf">CV</a>
+        <a href="cv.html">CV</a>
       </nav>
     </div>
   </header>
@@ -213,14 +213,20 @@
         <div class="title">PerturbDGD: predicting single-cell perturbation responses with a deep generative decoder</div>
         <div class="meta">With Anders Krogh and Yan Li. Ongoing.</div>
         <p class="summary">
-          The DGD learns a latent space for single-cell expression with a Gaussian mixture prior and
-          no encoder. I extend it to predict how cells from an unseen donor respond to a cytokine,
-          using a large PBMC cytokine screen, and judge the predictions by how well they match the
-          whole distribution of cells rather than the mean alone. This work continues into my MSc
-          thesis on single-cell perturbation modelling.
+          I predict how PBMCs from unseen donors respond to 87 cytokines, using Parse Biosciences'
+          10-million-cell dataset. The deep generative decoder (DGD) gets a supervised Gaussian-mixture
+          prior and a latent-space MMD loss; a learned latent shift per cell state is decoded with
+          negative-binomial sampling, with per-donor fine-tuning on the new donor's control cells.
+          Evaluation covers six held-out donors, using energy distance and the top-20 response genes,
+          against scGen, CPA, trVAE, CellFlow and mean-shift baselines. This work continues into my MSc
+          thesis.
         </p>
         <div class="pills tools">
           <span class="tag">PyTorch</span>
+          <span class="tag">DGD</span>
+          <span class="tag">Single-cell RNA-seq</span>
+          <span class="tag">Negative binomial decoding</span>
+          <span class="tag">Energy distance</span>
         </div>
         <div class="pills"><span class="tag">In progress</span></div>
       </div>
@@ -236,10 +242,13 @@
         <div class="title"><a href="papers/gentfm.pdf">GenTFM: Flow-matching based Generative Tabular Foundation Model</a></div>
         <div class="meta"><b>Mingzhe Cai</b>. MSc project report, University of Copenhagen. Supervised by Anders Krogh and Yan Li.</div>
         <p class="summary">
-          A generator pretrained once on synthetic tables that writes labeled rows for an unseen
-          table in under a second. On 18 classification datasets its synthetic context comes within
-          about one point of per-table diffusion models, while its rows stay as far from the real
-          ones as fresh data.
+          A generator that writes labeled rows for tables it has never seen. A frozen TabICLv2 encoder
+          embeds the observed rows, a conditional flow-matching transformer pretrained once on 100K
+          synthetic SCM tables generates new row embeddings, and only a small decoder is fitted per
+          table. On 18 classification datasets its synthetic context reaches 81.3% TabICLv2 accuracy
+          (84.8% with real data), within about one point of diffusion and flow baselines, at under 0.5 s
+          per table (10–1000× faster). Copying and membership-inference checks show the rows are not
+          copies of the input; the main weakness is low diversity.
         </p>
         <div class="pills tools">
           <span class="tag">Python</span>
@@ -249,6 +258,9 @@
           <span class="tag">Synthetic SCM priors</span>
           <span class="tag">scikit-learn</span>
           <span class="tag">OpenML</span>
+          <span class="tag">Transformer</span>
+          <span class="tag">Membership inference</span>
+          <span class="tag">Hugging Face</span>
         </div>
         <div class="pills">
           <a href="papers/gentfm.pdf">PDF</a>
@@ -263,8 +275,12 @@
         <div class="title"><a href="papers/llm-tabicl.pdf">Does LLM-Generated Synthetic Data Help Tabular In-Context Learning? An Empirical Study in Few-Shot Settings</a></div>
         <div class="meta"><b>Mingzhe Cai</b>. MSc project report, University of Copenhagen. Supervised by Anders Krogh and Yan Li.</div>
         <p class="summary">
-          Synthetic rows from a frozen LLM rarely replace real context for TabPFN and TabICL, and
-          they make both models overconfident. Calibration reveals this more clearly than accuracy.
+          Can rows from a frozen LLM (DeepSeek-V4-Flash, prompted with 20 real examples and feature
+          statistics) replace extra real context for TabPFN and TabICL? I built the generation and
+          evaluation pipeline for 12 TabArena datasets (classification and regression, 10 seeds),
+          measuring accuracy and calibration (ECE, Brier score, interval coverage). More real context
+          helped significantly in 22 of 24 settings, synthetic context in only 12, and it made the
+          models overconfident.
         </p>
         <div class="pills tools">
           <span class="tag">Python</span>
@@ -275,6 +291,8 @@
           <span class="tag">NumPy</span>
           <span class="tag">Calibration analysis</span>
           <span class="tag">Google Colab</span>
+          <span class="tag">ECE</span>
+          <span class="tag">Brier score</span>
         </div>
         <div class="pills">
           <a href="papers/llm-tabicl.pdf">PDF</a>
@@ -288,9 +306,12 @@
         <div class="title"><a href="papers/dorado-amv.pdf">Benchmarking Dorado for m<sup>6</sup>A Detection in Alfalfa Mosaic Virus RNA from Inoculated <i>Arabidopsis thaliana</i></a></div>
         <div class="meta"><b>Mingzhe Cai</b>. MSc project report, University of Copenhagen. Supervised by Sarah Rennie.</div>
         <p class="summary">
-          With an in vitro transcribed control, Nanopore direct RNA sequencing shows a high
-          false-positive rate for Dorado on plant viral RNA and narrows the AMV genome down to six
-          candidate m<sup>6</sup>A sites.
+          Mapped candidate m<sup>6</sup>A sites on the AMV genome from Nanopore direct RNA sequencing
+          (RNA004) of infected wild-type and knockout plants, with data from collaborators at
+          Universitat Politècnica de València. Basecalled with Dorado's modification-aware model,
+          summarized sites with ModKit and compared two RNA extraction methods in R. An in vitro
+          transcribed control revealed a high false-positive rate on plant viral RNA; six candidate
+          sites survived filtering, the most robust in the 3′ UTR of RNA2.
         </p>
         <div class="pills tools">
           <span class="tag">Nanopore DRS</span>
@@ -300,6 +321,7 @@
           <span class="tag">samtools</span>
           <span class="tag">minimap2</span>
           <span class="tag">R</span>
+          <span class="tag">RNA004</span>
         </div>
         <div class="pills">
           <a href="papers/dorado-amv.pdf">PDF</a>
@@ -313,8 +335,12 @@
         <div class="title"><a href="papers/bsc-thesis-galt.pdf">Genome-wide Identification and Expression Analysis of the Galactosyltransferase Gene Family in Pear (<i>Pyrus bretschneideri</i>)</a></div>
         <div class="meta"><b>Mingzhe Cai</b>. BSc thesis, Nanjing Agricultural University. In Chinese. Supervised by Chao Gu.</div>
         <p class="summary">
-          Identified 27 GALT genes in the pear genome and profiled six candidates through fruit
-          development and under CPPU treatment.
+          Identified 27 GALT genes in the pear genome by combining BLASTP and HMM searches, and classified
+          174 proteins from 8 species into five subfamilies by phylogenetic analysis. Characterized gene
+          structure, motifs, domains, topology, localization and promoter cis-elements. Collinearity
+          analysis showed expansion through segmental duplication under strong purifying selection.
+          RNA-seq and qRT-PCR on six candidates showed that high-dose CPPU upregulates all of them,
+          suggesting a role in fruit enlargement.
         </p>
         <div class="pills tools">
           <span class="tag">TBtools-II</span>
@@ -327,6 +353,10 @@
           <span class="tag">R</span>
           <span class="tag">qRT-PCR</span>
           <span class="tag">GraphPad Prism</span>
+          <span class="tag">Linux</span>
+          <span class="tag">Phylogenetics</span>
+          <span class="tag">Collinearity analysis</span>
+          <span class="tag">RNA-seq</span>
         </div>
         <div class="pills">
           <a href="papers/bsc-thesis-galt.pdf">PDF</a>

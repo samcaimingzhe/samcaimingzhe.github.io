@@ -88,6 +88,8 @@
 
   .path { display: block; width: 100%; height: auto; margin: 1.2rem 0; border-radius: 12px; border: 1px solid var(--line); }
 
+  .fig { display: block; width: 100%; height: auto; margin: 0.4rem 0 0.8rem; }
+
   /* papers and projects */
   .paper {
     display: grid;
@@ -257,6 +259,7 @@
         <div class="title"><a href="papers/gentfm.pdf">GenTFM: Flow-matching based Generative Tabular Foundation Model</a></div>
         <div class="meta">硕士项目报告｜哥本哈根大学｜导师：Anders Krogh、Yan Li</div>
         <p class="summary">本文提出 GenTFM（Generative Tabular Foundation Model），一种可针对未见表格生成带标签新样本的预训练生成器。方法使用冻结的 TabICLv2 编码器获得行嵌入，再由在 10 万张合成 SCM 表上预训练的 conditional flow-matching Transformer 生成新的行嵌入，每张新表仅拟合一个轻量解码器。在 18 个分类数据集上，合成上下文的 TabICLv2 准确率为 81.3%（真实上下文为 84.8%），与扩散及流基线相差约 1 个百分点，单表生成耗时不足 0.5 秒（快 10 至 1000 倍）。复制与 membership inference 检验表明，生成样本并非输入样本的复制；主要局限在于多样性不足。</p>
+        <img class="fig" src="images/gentfm.png" alt="Overview of the GenTFM framework" width="951" height="398">
         <div class="pills tools">
           <span class="tag">Python</span>
           <span class="tag">PyTorch</span>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mingzhe Cai</title>
+<meta name="description" content="Mingzhe (Sam) Cai, MSc Bioinformatics student at the University of Copenhagen working on generative models for biology.">
+<style>
+  :root {
+    --bg: #fbfaf7;
+    --fg: #1d2126;
+    --muted: #5f6670;
+    --line: #e4e1da;
+    --accent: #1d5f8a;
+    --pill: #f1f3f4;
+    --card: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171a;
+      --fg: #e7e9ec;
+      --muted: #9aa2ab;
+      --line: #2a2f35;
+      --accent: #82b8de;
+      --pill: #1d2329;
+      --card: #181c20;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial,
+          "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 72px 24px 40px; }
+  h1, h2, h3 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+                 "Songti SC", "Noto Serif CJK SC", serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .top { display: flex; align-items: center; gap: 28px; }
+  .avatar {
+    flex: none;
+    width: 120px;
+    height: 142px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+  }
+  h1 { font-size: 2.4rem; line-height: 1.15; margin: 0; }
+  h1 .cn { font-weight: 400; color: var(--muted); font-size: 1.45rem; margin-left: 0.35em; }
+  .role { margin: 0.6rem 0 0; color: var(--muted); }
+  .links { margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.3rem 1.3rem; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  h2 {
+    font-size: 1.35rem;
+    margin: 3rem 0 0.8rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--line);
+  }
+  h3 { font-size: 1.05rem; margin: 0 0 0.5rem; }
+  p { margin: 0 0 0.9rem; }
+  sup { font-size: 0.7em; line-height: 0; }
+  .note { color: var(--muted); font-size: 0.95rem; }
+  .zh { color: var(--muted); font-size: 0.88em; margin-left: 0.3em; white-space: nowrap; }
+
+  /* papers and projects */
+  .paper {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    gap: 0 1rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .paper:last-child { border-bottom: none; }
+  .year { color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 0.05rem; }
+  .title { font-weight: 600; line-height: 1.4; }
+  .title a { color: var(--fg); }
+  .title a:hover { color: var(--accent); }
+  .meta { color: var(--muted); font-size: 0.93rem; margin-top: 0.15rem; }
+  .meta b { color: var(--fg); font-weight: 600; }
+  .summary { margin: 0.45rem 0 0.65rem; font-size: 0.97rem; }
+  .pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .pills a, .tag {
+    font-size: 0.82rem;
+    padding: 0.12rem 0.65rem;
+    border-radius: 999px;
+    background: var(--pill);
+    border: 1px solid var(--line);
+  }
+  .pills a:hover { text-decoration: none; border-color: var(--accent); }
+  .tag { color: var(--muted); }
+
+  /* hands-on experience */
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1rem 1.1rem 0.6rem;
+  }
+  ul.plain { list-style: none; padding: 0; margin: 0; }
+  ul.plain li { padding: 0.35rem 0; border-top: 1px solid var(--line); font-size: 0.95rem; }
+  ul.plain li:first-child { border-top: none; }
+
+  /* education */
+  .edu { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.6rem 1rem; }
+  .edu .when { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .edu .where { color: var(--muted); font-size: 0.93rem; }
+
+  footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px 48px;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 560px) {
+    main { padding-top: 48px; }
+    .top { flex-direction: column; align-items: flex-start; gap: 18px; }
+    .avatar { width: 100px; height: 118px; }
+    h1 { font-size: 2rem; }
+    h1 .cn { display: block; margin: 0.3rem 0 0; font-size: 1.2rem; }
+    .paper, .edu, .two { grid-template-columns: 1fr; }
+    .year { font-size: 0.85rem; }
+    .edu .when { margin-top: 0.4rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header class="top">
+    <img class="avatar" src="avatar.jpg" alt="Photo of Mingzhe Cai" width="120" height="142">
+    <div>
+      <h1>Mingzhe (Sam) Cai<span class="cn">蔡明哲</span></h1>
+      <p class="role">MSc student in Bioinformatics, University of Copenhagen</p>
+      <nav class="links">
+        <a href="mailto:vpm582@alumni.ku.dk">Email</a>
+        <a href="https://github.com/samcaimingzhe">GitHub</a>
+        <a href="https://huggingface.co/samcaimingzhe">Hugging Face</a>
+        <a href="cv.pdf">CV</a>
+      </nav>
+    </div>
+  </header>
+
+  <section>
+    <h2>About</h2>
+    <p>
+      I am a second-year MSc student in Bioinformatics at the University of Copenhagen,
+      working in Anders Krogh's group. I work on generative models for biology. Right now I am
+      building on the deep generative decoder (DGD) to predict how single cells respond to
+      perturbations, and in the long run I want to take this kind of work towards medicine and
+      drug development.
+    </p>
+    <p>
+      My first degree was in horticulture. Studying plants turned out to be a broad training in
+      biology, because most of the methods are shared across the life sciences, and the courses I
+      enjoyed most were genetics, biochemistry, physiology and developmental biology. In my second
+      year I discovered bioinformatics and found it great fun to solve biological problems with a
+      computer, so I spent most of the following three years learning to do exactly that. My
+      degree also asked for a lot of bench and field work, and I came to love that too.
+    </p>
+    <p>
+      So far my projects have mostly borrowed biological questions to study computational methods,
+      and I have used less of my biology than I would like. I hope my future research includes
+      experiments of my own, because knowing how the data is made changes what you ask of it. I
+      want to become a researcher who is at home both at the computer and at the bench.
+    </p>
+    <p class="note">
+      Interests: generative models for biology, single-cell perturbation prediction, tabular
+      foundation models, synthetic data and uncertainty calibration.
+    </p>
+  </section>
+
+  <section>
+    <h2>Current work</h2>
+    <article class="paper">
+      <div class="year">2026</div>
+      <div>
+        <div class="title">PerturbDGD: predicting single-cell perturbation responses with a deep generative decoder</div>
+        <div class="meta">With Anders Krogh and Yan Li. Ongoing.</div>
+        <p class="summary">
+          The DGD learns a latent space for single-cell expression with a Gaussian mixture prior and
+          no encoder. I extend it to predict how cells from an unseen donor respond to a cytokine,
+          using a large PBMC cytokine screen, and judge the predictions by how well they match the
+          whole distribution of cells rather than the mean alone. This work continues into my MSc
+          thesis on single-cell perturbation modelling.
+        </p>
+        <div class="pills"><span class="tag">In progress</span></div>
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <h2>Project reports</h2>
+
+    <article class="paper">
+      <div class="year">2026</div>
+      <div>
+        <div class="title"><a href="papers/gentfm.pdf">GenTFM: Flow-matching based Generative Tabular Foundation Model</a></div>
+        <div class="meta"><b>Mingzhe Cai</b>. MSc project report, University of Copenhagen.</div>
+        <p class="summary">
+          A generator pretrained once on synthetic tables that writes labeled rows for an unseen
+          table in under a second. On 18 classification datasets its synthetic context comes within
+          about one point of per-table diffusion models, while its rows stay as far from the real
+          ones as fresh data.
+        </p>
+        <div class="pills">
+          <a href="papers/gentfm.pdf">PDF</a>
+          <a href="https://github.com/samcaimingzhe/gentfm2026">Code</a>
+          <a href="https://huggingface.co/samcaimingzhe/gentfm2026">Models</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="paper">
+      <div class="year">2026</div>
+      <div>
+        <div class="title"><a href="papers/llm-tabicl.pdf">Does LLM-Generated Synthetic Data Help Tabular In-Context Learning? An Empirical Study in Few-Shot Settings</a></div>
+        <div class="meta"><b>Mingzhe Cai</b>. MSc project report, University of Copenhagen.</div>
+        <p class="summary">
+          Synthetic rows from a frozen LLM rarely replace real context for TabPFN and TabICL, and
+          they make both models overconfident. Calibration reveals this more clearly than accuracy.
+        </p>
+        <div class="pills">
+          <a href="papers/llm-tabicl.pdf">PDF</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="paper">
+      <div class="year">2026</div>
+      <div>
+        <div class="title"><a href="papers/dorado-amv.pdf">Benchmarking Dorado for m<sup>6</sup>A Detection in Alfalfa Mosaic Virus RNA from Inoculated <i>Arabidopsis thaliana</i></a></div>
+        <div class="meta"><b>Mingzhe Cai</b>. MSc project report, University of Copenhagen.</div>
+        <p class="summary">
+          With an in vitro transcribed control, Nanopore direct RNA sequencing shows a high
+          false-positive rate for Dorado on plant viral RNA and narrows the AMV genome down to six
+          candidate m<sup>6</sup>A sites.
+        </p>
+        <div class="pills">
+          <a href="papers/dorado-amv.pdf">PDF</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="paper">
+      <div class="year">2025</div>
+      <div>
+        <div class="title"><a href="papers/bsc-thesis-galt.pdf">Genome-wide Identification and Expression Analysis of the Galactosyltransferase Gene Family in Pear (<i>Pyrus bretschneideri</i>)</a></div>
+        <div class="meta"><b>Mingzhe Cai</b>. BSc thesis, Nanjing Agricultural University. In Chinese.</div>
+        <p class="summary">
+          Identified 27 GALT genes in the pear genome and profiled six candidates through fruit
+          development and under CPPU treatment.
+        </p>
+        <div class="pills">
+          <a href="papers/bsc-thesis-galt.pdf">PDF</a>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <h2>In the lab and in the field</h2>
+    <p>
+      During my BSc at Nanjing Agricultural University I ran the experiments for my own thesis and
+      helped senior lab members with theirs. Since moving to Copenhagen my work has been fully
+      computational.
+    </p>
+    <div class="two">
+      <div class="card">
+        <h3>Lab work</h3>
+        <ul class="plain">
+          <li>qRT-PCR<span class="zh">实时荧光定量 PCR</span>, the main experiment of my thesis</li>
+          <li>Grinding plant tissue and extracting RNA and DNA<span class="zh">研磨组织，提取 RNA / DNA</span></li>
+          <li>Casting and running agarose gels<span class="zh">配胶，琼脂糖凝胶电泳</span></li>
+          <li>Agrobacterium infiltration of tobacco leaves<span class="zh">烟草注射农杆菌</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Field work</h3>
+        <ul class="plain">
+          <li>Hand pollination of pear trees<span class="zh">梨树人工授粉</span></li>
+          <li>Collecting pollen from flowers<span class="zh">剥取花粉</span></li>
+          <li>Half a year of work-study in a peach orchard<span class="zh">勤工俭学</span></li>
+          <li>Recording field data and pruning trees<span class="zh">田间调查，修枝整形</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="edu">
+      <div class="when">2025 – present</div>
+      <div>MSc in Bioinformatics<div class="where">University of Copenhagen, Denmark</div></div>
+      <div class="when">2024</div>
+      <div>Exchange student<div class="where">Ghent University, Belgium</div></div>
+      <!-- Summer school: add when details are confirmed, e.g.
+      <div class="when">YEAR</div>
+      <div>Summer school on TOPIC<div class="where">UNIVERSITY, the Netherlands</div></div>
+      -->
+      <div class="when">2021 – 2025</div>
+      <div>BSc in Horticulture<div class="where">Nanjing Agricultural University, China</div></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Outside research</h2>
+    <p>
+      My path has not been a straight line, and I like it that way. I enjoy trying new things, and
+      whatever I end up doing, I grow fond of it. Summer days in the orchard were hot and tiring,
+      but we worked as a group and chatted all day, and I remember them as a happy time.
+      Computational research is quieter. Everyone has their own project, and on remote days you
+      may not see your colleagues at all. I enjoy that too, just in a different way.
+    </p>
+    <div class="card">
+      <ul class="plain">
+        <li>Volleyball, and air volleyball<span class="zh">气排球</span>, a Chinese variant played with a lighter, softer ball</li>
+        <li>Billiards</li>
+        <li>Cooking Chinese food, especially slow-simmered soups<span class="zh">煲汤</span> and stir-fries<span class="zh">炒菜</span></li>
+        <li>Anime and drawing, though I have had less time for both lately</li>
+        <li>Travelling. I have visited many countries across Europe.</li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+<footer>Last updated December 2026.</footer>
+</body>
+</html>

@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>蔡明哲 Mingzhe (Sam) Cai</title>
+<meta name="description" content="蔡明哲（Mingzhe (Sam) Cai），哥本哈根大学生物信息学硕士生，研究生物学中的生成模型。">
+<style>
+  :root {
+    --bg: #f5f9fe;
+    --fg: #1d2126;
+    --muted: #5f6670;
+    --line: #dce5ef;
+    --accent: #1d5f8a;
+    --pill: #eaf1f9;
+    --card: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171a;
+      --fg: #e7e9ec;
+      --muted: #9aa2ab;
+      --line: #2a2f35;
+      --accent: #82b8de;
+      --pill: #1d2329;
+      --card: #181c20;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial,
+          "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 72px 24px 40px; }
+  h1, h2, h3 {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia,
+                 "Songti SC", "Noto Serif CJK SC", serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .top { display: flex; align-items: center; gap: 28px; }
+  .avatar {
+    flex: none;
+    width: 120px;
+    height: 142px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+  }
+  h1 { font-size: 2.4rem; line-height: 1.15; margin: 0; }
+  h1 .cn { font-weight: 400; color: var(--muted); font-size: 1.45rem; margin-left: 0.35em; }
+  .role { margin: 0.6rem 0 0; color: var(--muted); }
+  .email { margin: 1rem 0 0; overflow-wrap: anywhere; }
+  .email.second { margin-top: 0.1rem; }
+  .email { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0 0.2rem; }
+  .links { margin-top: 0.5rem; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  h2 {
+    font-size: 1.35rem;
+    margin: 3rem 0 0.8rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--line);
+  }
+  h3 { font-size: 1.05rem; margin: 0 0 0.5rem; }
+  p { margin: 0 0 0.9rem; }
+  sup { font-size: 0.7em; line-height: 0; }
+  .note { color: var(--muted); font-size: 0.95rem; }
+  .zh { color: var(--muted); font-size: 0.88em; margin-left: 0.3em; white-space: nowrap; }
+
+  .path { display: block; width: 100%; height: auto; margin: 1.2rem 0; border-radius: 12px; border: 1px solid var(--line); }
+
+  /* papers and projects */
+  .paper {
+    display: grid;
+    grid-template-columns: 3.5rem 1fr;
+    gap: 0 1rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .paper:last-child { border-bottom: none; }
+  .year { color: var(--muted); font-variant-numeric: tabular-nums; padding-top: 0.05rem; }
+  .title { font-weight: 600; line-height: 1.4; }
+  .title a { color: var(--fg); }
+  .title a:hover { color: var(--accent); }
+  .meta { color: var(--muted); font-size: 0.93rem; margin-top: 0.15rem; }
+  .meta b { color: var(--fg); font-weight: 600; }
+  .summary { margin: 0.45rem 0 0.65rem; font-size: 0.97rem; }
+  .pills { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .pills a, .tag {
+    font-size: 0.82rem;
+    padding: 0.12rem 0.65rem;
+    border-radius: 999px;
+    background: var(--pill);
+    border: 1px solid var(--line);
+  }
+  .pills a:hover { text-decoration: none; border-color: var(--accent); }
+  .tag { color: var(--muted); }
+  .tools { margin-bottom: 0.5rem; }
+  .tools .tag { background: transparent; }
+
+  /* hands-on experience */
+  .stack { display: grid; gap: 16px; }
+  .stack .card { padding-bottom: 1rem; }
+  ul.row { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 0; }
+  ul.row li { font-size: 0.92rem; padding: 0.2rem 0.75rem; border-radius: 999px; background: var(--pill); border: 1px solid var(--line); }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1rem 1.1rem 0.6rem;
+  }
+  ul.plain { list-style: none; padding: 0; margin: 0; }
+  ul.plain li { padding: 0.35rem 0; border-top: 1px solid var(--line); font-size: 0.95rem; }
+  ul.plain li:first-child { border-top: none; }
+
+  /* education timeline: 72 months, Sep 2021 to Aug 2027 */
+  .njau { --c: #49af41; } .wur { --c: #0e7632; } .ugent { --c: #4d8ded; } .ucph { --c: #9e1b32; }
+  .timeline { margin: 1.4rem 0 0; }
+  .track { position: relative; height: 14px; border-radius: 999px; background: var(--line); }
+  .track span { position: absolute; top: 0; bottom: 0; background: var(--c); }
+  .track span:first-child { border-radius: 999px 0 0 999px; }
+  .track span.ucph { border-radius: 0 999px 999px 0; }
+  .track i { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1px; border-radius: 2px; background: var(--fg); }
+  .track b { position: absolute; top: 0; bottom: 0; right: 0; border-radius: 0 999px 999px 0; background: var(--bg); opacity: 0.65; }
+  .ticks { position: relative; height: 1.4rem; font-size: 0.75rem; color: var(--muted); }
+  .ticks span { position: absolute; top: 0.2rem; transform: translateX(-50%); }
+  .legend { display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; list-style: none; margin: 0.3rem 0 0; padding: 0; font-size: 0.85rem; }
+  .legend li::before { content: ""; display: inline-block; width: 0.7em; height: 0.7em; margin-right: 0.4em; border-radius: 3px; background: var(--c); }
+  .dot { display: inline-block; width: 0.6em; height: 0.6em; margin-left: 0.4em; border-radius: 3px; vertical-align: 0.05em; background: var(--c); }
+  .legend li.today::before { width: 3px; height: 0.9em; background: var(--fg); vertical-align: -0.1em; }
+
+  /* education */
+  .edu .logo { float: left; width: 56px; height: 48px; margin-right: 0.8rem; object-fit: contain; }
+  @media (prefers-color-scheme: dark) { .edu .logo { padding: 3px; background: #fff; border-radius: 8px; } }
+  .edu .sub { display: flow-root; clear: left; }
+  .edu { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.6rem 1rem; }
+  .edu .when { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .edu .where { color: var(--muted); font-size: 0.93rem; }
+  .edu .sub { margin-top: 0.6rem; padding-left: 0.9rem; border-left: 3px solid var(--line); font-size: 0.95rem; }
+
+  footer {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px 48px;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 560px) {
+    main { padding-top: 48px; }
+    .top { flex-direction: column; align-items: flex-start; gap: 18px; }
+    .avatar { width: 100px; height: 118px; }
+    h1 { font-size: 2rem; }
+    h1 .cn { display: block; margin: 0.3rem 0 0; font-size: 1.2rem; }
+    .paper, .edu { grid-template-columns: 1fr; }
+    .year { font-size: 0.85rem; }
+    .edu .when { margin-top: 0.4rem; }
+  }
+  .qs { display: inline-block; margin-left: 0.5rem; padding: 0.05rem 0.55rem; border-radius: 999px; font-size: 0.78rem; background: var(--pill); border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+  .lang { margin: 0.6rem 0 0; font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+
+  <header class="top">
+    <img class="avatar" src="avatar.jpg" alt="蔡明哲的照片" width="120" height="142">
+    <div>
+      <h1>蔡明哲<span class="cn">Mingzhe (Sam) Cai</span></h1>
+      <p class="email">✉️ 学校：<a href="mailto:vpm582@alumni.ku.dk">vpm582@alumni.ku.dk</a></p>
+      <p class="email second">📮 私人：<a href="mailto:pyrus.cai@outlook.com">pyrus.cai@outlook.com</a></p>
+      <nav class="pills links">
+        <a href="https://github.com/samcaimingzhe">GitHub</a>
+        <a href="https://huggingface.co/samcaimingzhe">Hugging Face</a>
+        <a href="cv-zh.html">中文简历</a>
+      </nav>
+      <p class="lang"><a href="index.html">English version</a></p>
+    </div>
+  </header>
+
+  <section>
+    <h2>🎓 教育经历</h2>
+    <div class="edu">
+      <div class="when">2025 – 至今</div>
+      <div><img class="logo" src="images/logos/KU.png" alt="哥本哈根大学 logo">生物信息学硕士（MSc，120 ECTS）<span class="dot ucph"></span><span class="qs">QS 2027 世界第 90</span><div class="where">哥本哈根大学（UCPH）生物系，丹麦</div></div>
+      <div class="when">2021 – 2025</div>
+      <div><img class="logo" src="images/logos/Nanjing_Agricultural_University.svg" alt="南京农业大学 logo">园艺学学士（4 年）<span class="dot njau"></span><div class="where">南京农业大学园艺学院，中国</div>
+        <div class="sub"><img class="logo" src="images/logos/UGent-clear.png" alt="根特大学 logo">2024 年 2 月 – 7 月 · 交换生（硕士水平课程，30 ECTS）<span class="dot ugent"></span><span class="qs">QS 2027 世界并列第 150</span><div class="where">根特大学生物工程学院，比利时</div></div>
+        <div class="sub"><img class="logo" src="images/logos/WUR-logo4.png" alt="瓦赫宁根大学 logo">2024 年 1 月 – 2 月 · 生物技术、农业与食品冬季学校<span class="dot wur"></span><span class="qs">QS 2027 世界第 154</span><div class="where">瓦赫宁根大学与研究中心，荷兰</div></div>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="track" role="img" aria-label="Where I studied: Nanjing 2021 to 2025, with Wageningen and Ghent in 2024, then Copenhagen from 2025">
+        <span class="njau" style="left:0.00%;width:66.67%" title="NJAU, Sep 2021 – Sep 2025"></span>
+        <span class="wur" style="left:38.89%;width:2.08%" title="WUR, Jan – Feb 2024"></span>
+        <span class="ugent" style="left:40.97%;width:7.64%" title="UGent, Feb – Jul 2024"></span>
+        <span class="ucph" style="left:66.67%;width:33.33%" title="UCPH, Sep 2025 – Aug 2027 (expected)"></span>
+        <b id="ahead"></b>
+        <i id="now"></i>
+      </div>
+      <div class="ticks" aria-hidden="true">
+        <span style="left:5.56%">2022</span>
+        <span style="left:22.22%">2023</span>
+        <span style="left:38.89%">2024</span>
+        <span style="left:55.56%">2025</span>
+        <span style="left:72.22%">2026</span>
+        <span style="left:88.89%">2027</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>关于我</h2>
+    <p>我是哥本哈根大学生物信息学的二年级硕士生，在 Anders Krogh 教授的课题组工作，研究生物学中的生成模型。目前我在深度生成解码器（DGD）的基础上，预测单细胞如何响应扰动。长期来看，我希望把这类工作推向医学和药物研发。</p>
+    <p>我的第一学位是园艺学。研究植物让我接受了广泛的生物学训练，因为大多数方法在整个生命科学中都是通用的。我最喜欢的课程是遗传学、生物化学、植物生理学和发育生物学。大二时我发现了生物信息学，觉得用计算机解决生物学问题非常有趣，之后三年我大部分时间都在学习这件事。本科也需要大量的实验室和田间工作，我同样很喜欢。</p>
+    <p>到目前为止，我的项目大多是借用生物学问题来研究计算方法，用到的生物学比我希望的要少。我希望未来的研究包含自己的实验，因为了解数据是怎么产生的，会改变你对数据提出的问题。我希望成为一名既能在电脑前、也能在实验台前游刃有余的研究者。</p>
+    <p class="note">研究兴趣：生成模型、单细胞扰动预测、表格基础模型、合成数据和不确定性校准。</p>
+  </section>
+
+  <section>
+    <h2>🔬 当前工作</h2>
+    <article class="paper">
+      <div class="year">2026</div>
+      <div>
+        <div class="title">PerturbDGD：用深度生成解码器预测单细胞扰动响应</div>
+        <div class="meta">与 Anders Krogh、Yan Li 合作。进行中。</div>
+        <p class="summary">我使用 Parse Biosciences 的 1000 万细胞 PBMC 数据集，预测未见过的供体对 87 种细胞因子的响应。深度生成解码器（DGD）采用监督式高斯混合先验，并加入潜空间 MMD 损失；每个细胞状态学习一个潜空间偏移向量，再用负二项分布采样解码；并在新供体的对照细胞上做微调。在六个留出的供体上，我用能量距离和前 20 个响应基因的预测误差进行评估，并与 scGen、CPA、trVAE、CellFlow 和均值偏移基线比较。这项工作将延续到我的硕士论文中。</p>
+        <div class="pills tools"><span class="tag">PyTorch</span></div>
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <h2>📄 项目报告</h2>
+    <article class="paper">
+      <div class="year">2026</div>
+      <div>
+        <div class="title"><a href="papers/gentfm.pdf">GenTFM：基于流匹配的生成式表格基础模型</a></div>
+        <div class="meta"><b>蔡明哲</b>。硕士项目报告，哥本哈根大学。</div>
+        <p class="summary">我设计并构建了一个预训练生成器，能为从未见过的表格生成带标签的新行。它用冻结的 TabICLv2 编码器对已有行编码，用在 10 万张合成 SCM 表上预训练一次的条件流匹配 Transformer 生成新的行嵌入，每张新表只拟合一个小解码器。在 18 个分类数据集上，它的合成上下文达到 81.3% 的 TabICLv2 准确率（真实数据为 84.8%），与扩散和流基线相差约 1 个百分点，而单张表的生成时间不到 0.5 秒（快 10 到 1000 倍）。复制和成员推断检验表明，生成的行并非输入的复制；主要缺点是多样性偏低。</p>
+        <div class="pills tools">
+          <span class="tag">Python</span>
+          <span class="tag">PyTorch</span>
+          <span class="tag">Flow matching</span>
+          <span class="tag">TabICL</span>
+          <span class="tag">scikit-learn</span>
+          <span class="tag">OpenML</span>
+        </div>
+        <div class="pills"><a href="papers/gentfm.pdf">PDF</a> <a href="https://github.com/samcaimingzhe/gentfm2026">代码</a> <a href="https://huggingface.co/samcaimingzhe/gentfm2026">模型</a></div>
+      </div>
+    </article>
+    <article class="paper">
+      <div class="year">2026</div>
+      <div>
+        <div class="title"><a href="papers/llm-tabicl.pdf">大语言模型生成的合成数据能否帮助表格上下文学习？少样本场景下的实证研究</a></div>
+        <div class="meta"><b>蔡明哲</b>。硕士项目报告，哥本哈根大学。</div>
+        <p class="summary">我测试了冻结的大语言模型（DeepSeek-V4-Flash，用 20 条真实样本和特征统计量作为提示）生成的合成行，能否替代 TabPFN 和 TabICL 的额外真实上下文。我为 12 个 TabArena 数据集（分类和回归，10 个随机种子）搭建了生成和评估流程，同时考察准确率和校准（ECE、Brier 分数、预测区间覆盖率）。结果是：更多真实上下文在 24 个设定中的 22 个带来显著提升，合成上下文只有 12 个，并且让模型变得过度自信。</p>
+        <div class="pills tools">
+          <span class="tag">Python</span><span class="tag">TabPFN</span><span class="tag">TabICL</span><span class="tag">LLM API（DeepSeek）</span><span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">校准分析</span><span class="tag">Google Colab</span>
+        </div>
+        <div class="pills"><a href="papers/llm-tabicl.pdf">PDF</a></div>
+      </div>
+    </article>
+    <article class="paper">
+      <div class="year">2026</div>
+      <div>
+        <div class="title"><a href="papers/dorado-amv.pdf">用 Dorado 检测苜蓿花叶病毒 RNA 中的 m<sup>6</sup>A 修饰（接种拟南芥）</a></div>
+        <div class="meta"><b>蔡明哲</b>。硕士项目报告，哥本哈根大学。（指导：Sarah Rennie、Peter Brodersen）</div>
+        <p class="summary">我用纳米孔直接 RNA 测序（RNA004）数据，在苜蓿花叶病毒（AMV）基因组上定位候选 m<sup>6</sup>A 位点。数据来自瓦伦西亚理工大学的合作者，包括野生型和敲除植株。我用 Dorado 的修饰感知模型做 basecalling，用 ModKit 汇总位点，并在 R 中比较两种 RNA 提取方法。体外转录的未修饰对照显示，Dorado 在植物病毒 RNA 上的假阳性率很高；经过覆盖度、与对照的差异和重复一致性过滤后，剩下 6 个候选位点，其中最可靠的位于 RNA2 的 3′ UTR。</p>
+        <div class="pills tools">
+          <span class="tag">Nanopore 直接 RNA 测序</span>
+          <span class="tag">Dorado</span>
+          <span class="tag">ModKit</span>
+          <span class="tag">SingleMod</span>
+          <span class="tag">samtools</span>
+          <span class="tag">minimap2</span>
+          <span class="tag">R</span>
+        </div>
+        <div class="pills"><a href="papers/dorado-amv.pdf">PDF</a></div>
+      </div>
+    </article>
+    <article class="paper">
+      <div class="year">2025</div>
+      <div>
+        <div class="title"><a href="papers/bsc-thesis-galt.pdf">梨半乳糖基转移酶（GALT）基因家族的全基因组鉴定与表达分析</a></div>
+        <div class="meta"><b>蔡明哲</b>。本科毕业论文，南京农业大学。（指导：谷超教授）</div>
+        <p class="summary">我在梨基因组中鉴定出 27 个 GALT 基因，方法是结合 BLASTP 和 HMM 搜索，并以 12 个拟南芥参考蛋白为基础。通过系统发育分析，我把 8 个物种的 174 个 GALT 蛋白分为五个亚家族，并分析了基因结构、保守基序和结构域、蛋白性质、跨膜拓扑、亚细胞定位和启动子顺式作用元件。共线性分析（JCVI、Circos）显示，梨的 GALT 家族只通过片段重复扩张，且受到强烈的纯化选择。我用 RNA-seq 和 qRT-PCR 检测了 6 个候选基因在果实发育和 CPPU 处理下的表达，高剂量 CPPU 上调了全部六个基因，提示 GALT 可能参与果实膨大。</p>
+        <div class="pills tools">
+          <span class="tag">TBtools-II</span>
+          <span class="tag">BLAST</span>
+          <span class="tag">HMMER</span>
+          <span class="tag">ClustalW</span>
+          <span class="tag">MEME</span>
+          <span class="tag">JCVI</span>
+          <span class="tag">Circos</span>
+          <span class="tag">R</span>
+          <span class="tag">qRT-PCR</span>
+          <span class="tag">GraphPad Prism</span>
+        </div>
+        <div class="pills"><a href="papers/bsc-thesis-galt.pdf">PDF</a></div>
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <h2>🧫 实验室与田间工作</h2>
+    <p>本科期间，我在南京农业大学完成了自己毕业论文的实验，并协助高年级同学完成他们的实验。来到哥本哈根后，我的工作完全是计算性的。</p>
+    <div class="stack">
+      <div class="card">
+        <h3>🧪 实验室工作</h3>
+        <ul class="row">
+          <li>qRT-PCR，我毕业论文的主要实验</li>
+          <li>研磨植物组织，提取 RNA 和 DNA</li>
+          <li>配制和电泳琼脂糖凝胶</li>
+          <li>农杆菌注射烟草叶片</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>🌱 田间工作</h3>
+        <ul class="row">
+          <li>梨树人工授粉</li>
+          <li>采集花粉</li>
+          <li>在桃园勤工俭学半年</li>
+          <li>记录田间数据、修剪树枝</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>☀️ 课外生活</h2>
+    <p>我的路不是一条直线，我也很喜欢这样。我喜欢尝试新事物，无论最后做什么，都会对它产生感情。果园里的夏天炎热又辛苦，但我们一起劳动、整天聊天，我记得那是快乐的时光。计算研究则更安静：每个人有自己的项目，远程工作的日子里你可能完全见不到同事。我也喜欢这种方式，只是感受不同。</p>
+    <div class="card">
+      <ul class="plain">
+        <li>🏐 排球</li>
+        <li>🎱 台球</li>
+        <li>🍲 做中国菜，尤其是慢炖汤和炒菜</li>
+        <li>🎨 动漫和绘画，最近时间少了</li>
+        <li>✈️ 旅行，去过欧洲很多国家</li>
+      </ul>
+    </div>
+  </section>
+
+    <img class="path" src="images/path.webp" alt="从梨园到实验室再到电脑前的我的路" width="1344" height="756">
+
+</main>
+<footer>最后更新：2026 年 12 月。</footer>
+<script>
+  // position of today on the timeline (Sep 2021 to Aug 2027)
+  const from = new Date(2021, 8, 1), to = new Date(2027, 8, 1);
+  const done = Math.min(100, Math.max(0, (Date.now() - from) / (to - from) * 100)) + '%';
+  document.getElementById('now').style.left = done;
+  document.getElementById('ahead').style.left = done;
+</script>
+</body>
+</html>

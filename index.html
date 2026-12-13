@@ -118,10 +118,30 @@
   ul.plain li { padding: 0.35rem 0; border-top: 1px solid var(--line); font-size: 0.95rem; }
   ul.plain li:first-child { border-top: none; }
 
+  /* education timeline: 72 months, Sep 2021 to Aug 2027 */
+  .njau { --c: #49af41; } .wur { --c: #0e7632; } .ugent { --c: #4d8ded; } .ucph { --c: #9e1b32; }
+  .timeline { margin: 1.4rem 0 0; }
+  .track { position: relative; height: 14px; border-radius: 999px; background: var(--line); }
+  .track span { position: absolute; top: 0; bottom: 0; background: var(--c); }
+  .track span:first-child { border-radius: 999px 0 0 999px; }
+  .track span.ucph { border-radius: 0 999px 999px 0; }
+  .track i { position: absolute; top: -4px; bottom: -4px; width: 3px; margin-left: -1px; border-radius: 2px; background: var(--fg); }
+  .track b { position: absolute; top: 0; bottom: 0; right: 0; border-radius: 0 999px 999px 0; background: var(--bg); opacity: 0.65; }
+  .ticks { position: relative; height: 1.4rem; font-size: 0.75rem; color: var(--muted); }
+  .ticks span { position: absolute; top: 0.2rem; transform: translateX(-50%); }
+  .legend { display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; list-style: none; margin: 0.3rem 0 0; padding: 0; font-size: 0.85rem; }
+  .legend li::before { content: ""; display: inline-block; width: 0.7em; height: 0.7em; margin-right: 0.4em; border-radius: 3px; background: var(--c); }
+  .dot { display: inline-block; width: 0.6em; height: 0.6em; margin-left: 0.4em; border-radius: 3px; vertical-align: 0.05em; background: var(--c); }
+  .legend li.today::before { width: 3px; height: 0.9em; background: var(--fg); vertical-align: -0.1em; }
+
   /* education */
+  .edu .logo { float: left; width: 56px; height: 48px; margin-right: 0.8rem; object-fit: contain; }
+  @media (prefers-color-scheme: dark) { .edu .logo { padding: 3px; background: #fff; border-radius: 8px; } }
+  .edu .sub { display: flow-root; clear: left; }
   .edu { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.6rem 1rem; }
   .edu .when { color: var(--muted); font-variant-numeric: tabular-nums; }
   .edu .where { color: var(--muted); font-size: 0.93rem; }
+  .edu .sub { margin-top: 0.6rem; padding-left: 0.9rem; border-left: 3px solid var(--line); font-size: 0.95rem; }
 
   footer {
     max-width: 760px;
@@ -164,15 +184,30 @@
     <h2>🎓 Education</h2>
     <div class="edu">
       <div class="when">2025 – present</div>
-      <div>MSc Bioinformatics (120 ECTS)<div class="where">Department of Biology, University of Copenhagen, Denmark</div></div>
-      <div class="when">2024</div>
-      <div>Exchange student (Master level courses, 30 ECTS)<div class="where">Faculty of Bioengineering, Ghent University, Belgium</div></div>
-      <!-- Summer school: add when details are confirmed, e.g.
-      <div class="when">YEAR</div>
-      <div>Summer school on TOPIC<div class="where">UNIVERSITY, the Netherlands</div></div>
-      -->
+      <div><img class="logo" src="images/logos/KU.png" alt="University of Copenhagen logo">MSc Bioinformatics (120 ECTS) <span class="dot ucph"></span><div class="where">Department of Biology, University of Copenhagen, Denmark</div></div>
       <div class="when">2021 – 2025</div>
-      <div>BSc Horticulture (4 years)<div class="where">College of Horticulture, Nanjing Agricultural University, China</div></div>
+      <div><img class="logo" src="images/logos/Nanjing_Agricultural_University.svg" alt="Nanjing Agricultural University logo">BSc Horticulture (4 years) <span class="dot njau"></span><div class="where">College of Horticulture, Nanjing Agricultural University, China</div>
+        <div class="sub"><img class="logo" src="images/logos/UGent-clear.png" alt="Ghent University logo">Feb – Jul 2024 · Exchange student (Master level courses, 30 ECTS) <span class="dot ugent"></span><div class="where">Faculty of Bioengineering, Ghent University, Belgium</div></div>
+        <div class="sub"><img class="logo" src="images/logos/WUR-logo4.png" alt="Wageningen University logo">Jan – Feb 2024 · Winter School of Biotechnology, Agriculture and Food <span class="dot wur"></span><div class="where">Wageningen University &amp; Research, Netherlands</div></div>
+      </div>
+    </div>
+    <div class="timeline">
+      <div class="track" role="img" aria-label="Where I studied: Nanjing 2021 to 2025, with Wageningen and Ghent in 2024, then Copenhagen from 2025">
+        <span class="njau" style="left:0.00%;width:66.67%" title="NJAU, Sep 2021 – Sep 2025"></span>
+        <span class="wur" style="left:38.89%;width:2.08%" title="WUR, Jan – Feb 2024"></span>
+        <span class="ugent" style="left:40.97%;width:7.64%" title="UGent, Feb – Jul 2024"></span>
+        <span class="ucph" style="left:66.67%;width:33.33%" title="UCPH, Sep 2025 – Aug 2027 (expected)"></span>
+        <b id="ahead"></b>
+        <i id="now"></i>
+      </div>
+      <div class="ticks" aria-hidden="true">
+        <span style="left:5.56%">2022</span>
+        <span style="left:22.22%">2023</span>
+        <span style="left:38.89%">2024</span>
+        <span style="left:55.56%">2025</span>
+        <span style="left:72.22%">2026</span>
+        <span style="left:88.89%">2027</span>
+      </div>
     </div>
   </section>
 
@@ -414,9 +449,16 @@
     </div>
   </section>
 
-    <img class="path" src="path.webp" alt="Illustration of my path from the pear orchard to the lab bench and the computer" width="1344" height="756">
+    <img class="path" src="images/path.webp" alt="Illustration of my path from the pear orchard to the lab bench and the computer" width="1344" height="756">
 
 </main>
 <footer>Last updated December 2026.</footer>
+<script>
+  // position of today on the timeline (Sep 2021 to Aug 2027)
+  const from = new Date(2021, 8, 1), to = new Date(2027, 8, 1);
+  const done = Math.min(100, Math.max(0, (Date.now() - from) / (to - from) * 100)) + '%';
+  document.getElementById('now').style.left = done;
+  document.getElementById('ahead').style.left = done;
+</script>
 </body>
 </html>

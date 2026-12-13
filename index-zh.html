@@ -56,7 +56,7 @@
   .role { margin: 0.6rem 0 0; color: var(--muted); }
   .email { margin: 1rem 0 0; overflow-wrap: anywhere; }
   .email.second { margin-top: 0.1rem; }
-  .email { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0 0.2rem; }
+  .email { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 0.4rem; }
   .links { margin-top: 0.5rem; }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; text-underline-offset: 3px; }
@@ -171,7 +171,7 @@
   <header class="top">
     <img class="avatar" src="avatar.jpg" alt="蔡明哲的照片" width="120" height="142">
     <div>
-      <h1>蔡明哲<span class="cn">Mingzhe (Sam) Cai</span></h1>
+      <h1>蔡明哲</h1>
       <p class="email">✉️ 学校：<a href="mailto:vpm582@alumni.ku.dk">vpm582@alumni.ku.dk</a></p>
       <p class="email second">📮 私人：<a href="mailto:pyrus.cai@outlook.com">pyrus.cai@outlook.com</a></p>
       <nav class="pills links">
@@ -217,10 +217,10 @@
 
   <section>
     <h2>关于我</h2>
-    <p>我是哥本哈根大学生物信息学的二年级硕士生，在 Anders Krogh 教授的课题组工作，研究生物学中的生成模型。目前我在深度生成解码器（DGD）的基础上，预测单细胞如何响应扰动。长期来看，我希望把这类工作推向医学和药物研发。</p>
-    <p>我的第一学位是园艺学。研究植物让我接受了广泛的生物学训练，因为大多数方法在整个生命科学中都是通用的。我最喜欢的课程是遗传学、生物化学、植物生理学和发育生物学。大二时我发现了生物信息学，觉得用计算机解决生物学问题非常有趣，之后三年我大部分时间都在学习这件事。本科也需要大量的实验室和田间工作，我同样很喜欢。</p>
-    <p>到目前为止，我的项目大多是借用生物学问题来研究计算方法，用到的生物学比我希望的要少。我希望未来的研究包含自己的实验，因为了解数据是怎么产生的，会改变你对数据提出的问题。我希望成为一名既能在电脑前、也能在实验台前游刃有余的研究者。</p>
-    <p class="note">研究兴趣：生成模型、单细胞扰动预测、表格基础模型、合成数据和不确定性校准。</p>
+    <p>我现在是哥本哈根大学生物信息学的硕士二年级学生，在 Anders Krogh 教授的课题组做研究，方向是生物学中的生成模型。目前的工作是在 Deep Generative Decoder (DGD) 的基础上，研究单细胞如何响应扰动。以后希望能把这类方法用到医学和药物研发上。</p>
+    <p>本科学的是园艺。学植物的过程其实是很完整的生物学训练，很多方法在整个生命科学里是通用的。我印象最深的课是遗传学、生物化学、植物生理和发育生物学。大二的时候接触到生物信息学，发现可以用计算机解决生物学问题，这件事很有意思，之后三年基本都在学这个。本科阶段也有很多实验和田间工作，我同样很喜欢。</p>
+    <p>到现在为止，我做的项目多数是用生物学问题去检验计算方法，实际用到的生物学知识比我希望的少。我希望以后的研究能有自己做实验的部分，因为只有清楚数据是怎么来的，才知道该怎么问数据。我的目标是既能在电脑前做分析，也能在实验台前动手做实验。</p>
+    <p class="note">研究兴趣：生成模型、单细胞扰动预测、tabular foundation models、合成数据和不确定性校准。</p>
   </section>
 
   <section>
@@ -228,9 +228,9 @@
     <article class="paper">
       <div class="year">2026</div>
       <div>
-        <div class="title">PerturbDGD：用深度生成解码器预测单细胞扰动响应</div>
+        <div class="title">PerturbDGD: predicting single-cell perturbation responses with a deep generative decoder</div>
         <div class="meta">与 Anders Krogh、Yan Li 合作。进行中。</div>
-        <p class="summary">我使用 Parse Biosciences 的 1000 万细胞 PBMC 数据集，预测未见过的供体对 87 种细胞因子的响应。深度生成解码器（DGD）采用监督式高斯混合先验，并加入潜空间 MMD 损失；每个细胞状态学习一个潜空间偏移向量，再用负二项分布采样解码；并在新供体的对照细胞上做微调。在六个留出的供体上，我用能量距离和前 20 个响应基因的预测误差进行评估，并与 scGen、CPA、trVAE、CellFlow 和均值偏移基线比较。这项工作将延续到我的硕士论文中。</p>
+        <p class="summary">本研究利用 Parse Biosciences 的 1000 万细胞 PBMC 数据集，预测未见供体对 87 种细胞因子的响应。方法基于 Deep Generative Decoder (DGD)，采用监督式 Gaussian-mixture prior 与 latent space MMD 损失；为每个细胞状态学习 latent space 偏移向量，并通过 negative binomial distribution 采样解码；同时以新供体的对照细胞进行微调。在六个留出供体上，以 energy distance 及前 20 个响应基因的预测误差进行评估，并与 scGen、CPA、trVAE、CellFlow 及均值偏移基线比较。本工作将延续至硕士论文研究。</p>
         <div class="pills tools"><span class="tag">PyTorch</span></div>
       </div>
     </article>
@@ -241,9 +241,9 @@
     <article class="paper">
       <div class="year">2026</div>
       <div>
-        <div class="title"><a href="papers/gentfm.pdf">GenTFM：基于流匹配的生成式表格基础模型</a></div>
-        <div class="meta"><b>蔡明哲</b>。硕士项目报告，哥本哈根大学。</div>
-        <p class="summary">我设计并构建了一个预训练生成器，能为从未见过的表格生成带标签的新行。它用冻结的 TabICLv2 编码器对已有行编码，用在 10 万张合成 SCM 表上预训练一次的条件流匹配 Transformer 生成新的行嵌入，每张新表只拟合一个小解码器。在 18 个分类数据集上，它的合成上下文达到 81.3% 的 TabICLv2 准确率（真实数据为 84.8%），与扩散和流基线相差约 1 个百分点，而单张表的生成时间不到 0.5 秒（快 10 到 1000 倍）。复制和成员推断检验表明，生成的行并非输入的复制；主要缺点是多样性偏低。</p>
+        <div class="title"><a href="papers/gentfm.pdf">GenTFM: Flow-matching based Generative Tabular Foundation Model</a></div>
+        <div class="meta">硕士项目报告｜哥本哈根大学｜导师：Anders Krogh、Yan Li</div>
+        <p class="summary">本文提出 GenTFM（Generative Tabular Foundation Model），一种可针对未见表格生成带标签新样本的预训练生成器。方法使用冻结的 TabICLv2 编码器获得行嵌入，再由在 10 万张合成 SCM 表上预训练的 conditional flow-matching Transformer 生成新的行嵌入，每张新表仅拟合一个轻量解码器。在 18 个分类数据集上，合成上下文的 TabICLv2 准确率为 81.3%（真实上下文为 84.8%），与扩散及流基线相差约 1 个百分点，单表生成耗时不足 0.5 秒（快 10 至 1000 倍）。复制与 membership inference 检验表明，生成样本并非输入样本的复制；主要局限在于多样性不足。</p>
         <div class="pills tools">
           <span class="tag">Python</span>
           <span class="tag">PyTorch</span>
@@ -258,11 +258,11 @@
     <article class="paper">
       <div class="year">2026</div>
       <div>
-        <div class="title"><a href="papers/llm-tabicl.pdf">大语言模型生成的合成数据能否帮助表格上下文学习？少样本场景下的实证研究</a></div>
-        <div class="meta"><b>蔡明哲</b>。硕士项目报告，哥本哈根大学。</div>
-        <p class="summary">我测试了冻结的大语言模型（DeepSeek-V4-Flash，用 20 条真实样本和特征统计量作为提示）生成的合成行，能否替代 TabPFN 和 TabICL 的额外真实上下文。我为 12 个 TabArena 数据集（分类和回归，10 个随机种子）搭建了生成和评估流程，同时考察准确率和校准（ECE、Brier 分数、预测区间覆盖率）。结果是：更多真实上下文在 24 个设定中的 22 个带来显著提升，合成上下文只有 12 个，并且让模型变得过度自信。</p>
+        <div class="title"><a href="papers/llm-tabicl.pdf">Does LLM-Generated Synthetic Data Help Tabular In-Context Learning? An Empirical Study in Few-Shot Settings</a></div>
+        <div class="meta">硕士项目报告｜哥本哈根大学｜导师：Anders Krogh、Yan Li</div>
+        <p class="summary">本研究考察冻结的大语言模型（DeepSeek-V4-Flash，以 20 条真实样本及特征统计量作为提示）生成的合成样本能否替代 TabPFN 与 TabICL 中的额外真实上下文。基于 TabArena 的 12 个数据集（分类与回归，10 个随机种子），构建了生成与评估流程，并同时考察准确率与校准指标（ECE、Brier 分数、预测区间覆盖率）。结果显示，额外真实上下文在 24 个设定中的 22 个带来显著提升，合成上下文仅在 12 个设定中有效，且导致模型过度自信。</p>
         <div class="pills tools">
-          <span class="tag">Python</span><span class="tag">TabPFN</span><span class="tag">TabICL</span><span class="tag">LLM API（DeepSeek）</span><span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">校准分析</span><span class="tag">Google Colab</span>
+          <span class="tag">Python</span><span class="tag">TabPFN</span><span class="tag">TabICL</span><span class="tag">LLM API（DeepSeek）</span><span class="tag">pandas</span><span class="tag">NumPy</span><span class="tag">Calibration analysis</span><span class="tag">Google Colab</span>
         </div>
         <div class="pills"><a href="papers/llm-tabicl.pdf">PDF</a></div>
       </div>
@@ -270,11 +270,11 @@
     <article class="paper">
       <div class="year">2026</div>
       <div>
-        <div class="title"><a href="papers/dorado-amv.pdf">用 Dorado 检测苜蓿花叶病毒 RNA 中的 m<sup>6</sup>A 修饰（接种拟南芥）</a></div>
-        <div class="meta"><b>蔡明哲</b>。硕士项目报告，哥本哈根大学。（指导：Sarah Rennie、Peter Brodersen）</div>
-        <p class="summary">我用纳米孔直接 RNA 测序（RNA004）数据，在苜蓿花叶病毒（AMV）基因组上定位候选 m<sup>6</sup>A 位点。数据来自瓦伦西亚理工大学的合作者，包括野生型和敲除植株。我用 Dorado 的修饰感知模型做 basecalling，用 ModKit 汇总位点，并在 R 中比较两种 RNA 提取方法。体外转录的未修饰对照显示，Dorado 在植物病毒 RNA 上的假阳性率很高；经过覆盖度、与对照的差异和重复一致性过滤后，剩下 6 个候选位点，其中最可靠的位于 RNA2 的 3′ UTR。</p>
+        <div class="title"><a href="papers/dorado-amv.pdf">Benchmarking Dorado for m<sup>6</sup>A Detection in Alfalfa Mosaic Virus RNA from Inoculated <i>Arabidopsis thaliana</i></a></div>
+        <div class="meta">硕士项目报告｜哥本哈根大学｜导师：Sarah Rennie、Peter Brodersen</div>
+        <p class="summary">基于 Nanopore direct RNA sequencing (RNA004) 数据，本研究在苜蓿花叶病毒（AMV）基因组上定位候选 m<sup>6</sup>A 修饰位点。数据来自瓦伦西亚理工大学合作团队，包括野生型与敲除植株。采用 Dorado 修饰感知模型进行 basecalling，以 ModKit 汇总位点，并在 R 中比较两种 RNA 提取方法。以体外转录的未修饰样本为对照，结果显示 Dorado 在植物病毒 RNA 上存在较高的假阳性率；经覆盖度、对照差异及重复一致性过滤后，保留 6 个候选位点，其中最可靠的位点位于 RNA2 的 3′ UTR。</p>
         <div class="pills tools">
-          <span class="tag">Nanopore 直接 RNA 测序</span>
+          <span class="tag">Nanopore direct RNA sequencing</span>
           <span class="tag">Dorado</span>
           <span class="tag">ModKit</span>
           <span class="tag">SingleMod</span>
@@ -289,8 +289,8 @@
       <div class="year">2025</div>
       <div>
         <div class="title"><a href="papers/bsc-thesis-galt.pdf">梨半乳糖基转移酶（GALT）基因家族的全基因组鉴定与表达分析</a></div>
-        <div class="meta"><b>蔡明哲</b>。本科毕业论文，南京农业大学。（指导：谷超教授）</div>
-        <p class="summary">我在梨基因组中鉴定出 27 个 GALT 基因，方法是结合 BLASTP 和 HMM 搜索，并以 12 个拟南芥参考蛋白为基础。通过系统发育分析，我把 8 个物种的 174 个 GALT 蛋白分为五个亚家族，并分析了基因结构、保守基序和结构域、蛋白性质、跨膜拓扑、亚细胞定位和启动子顺式作用元件。共线性分析（JCVI、Circos）显示，梨的 GALT 家族只通过片段重复扩张，且受到强烈的纯化选择。我用 RNA-seq 和 qRT-PCR 检测了 6 个候选基因在果实发育和 CPPU 处理下的表达，高剂量 CPPU 上调了全部六个基因，提示 GALT 可能参与果实膨大。</p>
+        <div class="meta">本科毕业论文｜南京农业大学｜导师：谷超教授</div>
+        <p class="summary">本研究在梨基因组中鉴定出 27 个 GALT 基因，结合 BLASTP 与 HMM 搜索，并以 12 个拟南芥参考蛋白为基础。phylogenetic analysis 将 8 个物种的 174 个 GALT 蛋白划分为五个亚家族，并分析了基因结构、保守基序与结构域、蛋白理化性质、跨膜拓扑、亚细胞定位及启动子顺式作用元件。collinearity analysis（JCVI、Circos）显示，梨 GALT 家族仅通过片段重复扩张，且受强纯化选择。RNA-seq 与 qRT-PCR 检测表明，高剂量 CPPU 上调了全部六个候选基因，提示 GALT 可能参与果实膨大。</p>
         <div class="pills tools">
           <span class="tag">TBtools-II</span>
           <span class="tag">BLAST</span>
@@ -310,12 +310,12 @@
 
   <section>
     <h2>🧫 实验室与田间工作</h2>
-    <p>本科期间，我在南京农业大学完成了自己毕业论文的实验，并协助高年级同学完成他们的实验。来到哥本哈根后，我的工作完全是计算性的。</p>
+    <p>本科期间，我在南京农业大学做了自己毕业论文的实验，也帮师兄师姐做过一部分。到哥本哈根以后，工作基本都在电脑上完成。</p>
     <div class="stack">
       <div class="card">
         <h3>🧪 实验室工作</h3>
         <ul class="row">
-          <li>qRT-PCR，我毕业论文的主要实验</li>
+          <li>qRT-PCR，本科毕业论文的主要实验</li>
           <li>研磨植物组织，提取 RNA 和 DNA</li>
           <li>配制和电泳琼脂糖凝胶</li>
           <li>农杆菌注射烟草叶片</li>
@@ -335,7 +335,7 @@
 
   <section>
     <h2>☀️ 课外生活</h2>
-    <p>我的路不是一条直线，我也很喜欢这样。我喜欢尝试新事物，无论最后做什么，都会对它产生感情。果园里的夏天炎热又辛苦，但我们一起劳动、整天聊天，我记得那是快乐的时光。计算研究则更安静：每个人有自己的项目，远程工作的日子里你可能完全见不到同事。我也喜欢这种方式，只是感受不同。</p>
+    <p>我的履历并不垂直，我并非一直都在做机器学习。喜欢尝试新的东西，做的事情最后都会慢慢有感情。果园里的夏天又热又累，但大家一边干活一边聊天，一整天都很热闹，现在回想起来是很开心的时光。科研工作就安静很多，每个人有自己的项目，远程办公的时候可能一周都见不到同事。两种生活各有各的好。</p>
     <div class="card">
       <ul class="plain">
         <li>🏐 排球</li>
@@ -347,7 +347,7 @@
     </div>
   </section>
 
-    <img class="path" src="images/path.webp" alt="从梨园到实验室再到电脑前的我的路" width="1344" height="756">
+    <img class="path" src="images/path.webp" alt="从梨园到实验室再到电脑前的插图" width="1344" height="756">
 
 </main>
 <footer>最后更新：2026 年 12 月。</footer>

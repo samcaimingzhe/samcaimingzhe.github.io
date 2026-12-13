@@ -131,6 +131,7 @@
   .ticks span { position: absolute; top: 0.2rem; transform: translateX(-50%); }
   .legend { display: flex; flex-wrap: wrap; gap: 0.2rem 1.1rem; list-style: none; margin: 0.3rem 0 0; padding: 0; font-size: 0.85rem; }
   .legend li::before { content: ""; display: inline-block; width: 0.7em; height: 0.7em; margin-right: 0.4em; border-radius: 3px; background: var(--c); }
+  .qs { display: inline-block; margin-left: 0.5rem; padding: 0.05rem 0.55rem; border-radius: 999px; font-size: 0.78rem; background: var(--pill); border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
   .dot { display: inline-block; width: 0.6em; height: 0.6em; margin-left: 0.4em; border-radius: 3px; vertical-align: 0.05em; background: var(--c); }
   .legend li.today::before { width: 3px; height: 0.9em; background: var(--fg); vertical-align: -0.1em; }
 
@@ -184,11 +185,11 @@
     <h2>🎓 Education</h2>
     <div class="edu">
       <div class="when">2025 – present</div>
-      <div><img class="logo" src="images/logos/KU.png" alt="University of Copenhagen logo">MSc Bioinformatics (120 ECTS) <span class="dot ucph"></span><div class="where">Department of Biology, University of Copenhagen, Denmark</div></div>
+      <div><img class="logo" src="images/logos/KU.png" alt="University of Copenhagen logo">MSc Bioinformatics (120 ECTS) <span class="dot ucph"></span><span class="qs">QS 2027 #90</span><div class="where">Department of Biology, University of Copenhagen, Denmark</div></div>
       <div class="when">2021 – 2025</div>
       <div><img class="logo" src="images/logos/Nanjing_Agricultural_University.svg" alt="Nanjing Agricultural University logo">BSc Horticulture (4 years) <span class="dot njau"></span><div class="where">College of Horticulture, Nanjing Agricultural University, China</div>
-        <div class="sub"><img class="logo" src="images/logos/UGent-clear.png" alt="Ghent University logo">Feb – Jul 2024 · Exchange student (Master level courses, 30 ECTS) <span class="dot ugent"></span><div class="where">Faculty of Bioengineering, Ghent University, Belgium</div></div>
-        <div class="sub"><img class="logo" src="images/logos/WUR-logo4.png" alt="Wageningen University logo">Jan – Feb 2024 · Winter School of Biotechnology, Agriculture and Food <span class="dot wur"></span><div class="where">Wageningen University &amp; Research, Netherlands</div></div>
+        <div class="sub"><img class="logo" src="images/logos/UGent-clear.png" alt="Ghent University logo">Feb – Jul 2024 · Exchange student (Master level courses, 30 ECTS) <span class="dot ugent"></span><span class="qs">QS 2027 #=150</span><div class="where">Faculty of Bioengineering, Ghent University, Belgium</div></div>
+        <div class="sub"><img class="logo" src="images/logos/WUR-logo4.png" alt="Wageningen University logo">Jan – Feb 2024 · Winter School of Biotechnology, Agriculture and Food <span class="dot wur"></span><span class="qs">QS 2027 #154</span><div class="where">Wageningen University &amp; Research, Netherlands</div></div>
       </div>
     </div>
     <div class="timeline">
@@ -413,6 +414,8 @@
           <li>qRT-PCR, the main experiment of my thesis</li>
           <li>Grinding plant tissue and extracting RNA and DNA</li>
           <li>Casting and running agarose gels</li>
+          <li>Plant tissue culture</li>
+          <li>Oligo FISH</li>
           <li>Agrobacterium infiltration of tobacco leaves</li>
         </ul>
       </div>
